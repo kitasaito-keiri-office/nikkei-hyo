@@ -14,11 +14,14 @@
   function knownCode(acct) { return KNOWN[String(acct || '').normalize('NFKC').replace(/\s+/g, '')] || 0; }
 
   function tabs() {
-    return '<div class="seg tabs">' + [['store', 'お店'], ['lists', '一覧'], ['kaikeio', '科目コード'], ['cloud', '連携'], ['backup', 'バックアップ']].map(function (x) {
+    var list = [['store', 'お店'], ['lists', '一覧'], ['kaikeio', '科目コード'], ['cloud', '連携'], ['backup', 'バックアップ']]
+      .filter(function (x) { return x[0] !== 'kaikeio' || App.isKeiri(); });
+    return '<div class="seg tabs">' + list.map(function (x) {
       return '<button class="' + (tab === x[0] ? 'on' : '') + '" data-act="st-tab" data-t="' + x[0] + '">' + x[1] + '</button>';
     }).join('') + '</div>';
   }
   App.views.settings = function (main) {
+    if (tab === 'kaikeio' && !App.isKeiri()) tab = App.settingsTab = 'store';
     var body = tab === 'store' ? storeView() : tab === 'lists' ? listsView() : tab === 'kaikeio' ? kaikeioView() : tab === 'cloud' ? App.cloudView() : backupView();
     main.innerHTML = '<div class="page narrow">' + tabs() + body + '</div>';
   };
@@ -67,24 +70,25 @@
       '<p class="note">1行に1つずつ書きます。' + (note || '') + '</p></section>';
   }
   function listsView() {
+    var keiri = App.isKeiri();
     var det = App.s.masters.details.map(function (d, i) {
       return '<tr><td><input type="text" value="' + h(d.name) + '" data-chg="det" data-i="' + i + '" data-f="name" aria-label="支払明細"></td>' +
         '<td><input type="text" value="' + h(d.acct) + '" data-chg="det" data-i="' + i + '" data-f="acct" aria-label="勘定科目"></td>' +
-        '<td><input type="text" inputmode="numeric" class="num" value="' + h(d.code || '') + '" data-chg="det" data-i="' + i + '" data-f="code" aria-label="会計王コード"></td>' +
+        (keiri ? '<td><input type="text" inputmode="numeric" class="num" value="' + h(d.code || '') + '" data-chg="det" data-i="' + i + '" data-f="code" aria-label="会計王コード"></td>' +
         '<td><select data-chg="det" data-i="' + i + '" data-f="tax" aria-label="消費税">' + TAX.map(function (t) {
           return '<option value="' + t[0] + '"' + (d.tax === t[0] ? ' selected' : '') + '>' + t[1] + '</option>';
-        }).join('') + '</select></td>' +
+        }).join('') + '</select></td>' : '') +
         '<td><button class="danger-text" data-act="det-del" data-i="' + i + '" aria-label="この行を消す">×</button></td></tr>';
     }).join('');
     return '<section class="card"><h3>支払明細と勘定科目</h3>' +
         '<p class="note">日計表の「支払明細」から勘定科目を決めます。同じ言葉がなければ、頭の文字が合うもの（例：「灯油175ℓ」→「灯油」）を使います。</p>' +
-        '<table class="tbl edit"><thead><tr><th>支払明細</th><th>勘定科目</th><th>会計王コード</th><th>消費税</th><th></th></tr></thead><tbody>' + det + '</tbody></table>' +
+        '<table class="tbl edit"><thead><tr><th>支払明細</th><th>勘定科目</th>' + (keiri ? '<th>会計王コード</th><th>消費税</th>' : '') + '<th></th></tr></thead><tbody>' + det + '</tbody></table>' +
         '<button data-act="det-add">＋ 行を足す</button></section>' +
       listBox('施術項目', 'items', '日計表で打つと候補に出ます。') +
       listBox('販売商品名', 'goods') +
       listBox('支払先', 'payees') +
       '<section class="card"><h3>Excel の master から取り込む</h3>' +
-        '<p class="note">Excel の日計表の master シートで、見出しの行（新・再・施術項目・販売商品名・支払先・支払明細・勘定科目・会計王コード）から下をまとめて選んでコピーし、ここに貼り付けてください。貼った列の一覧だけを入れ替えます。</p>' +
+        '<p class="note">Excel の日計表の master シートで、見出しの行（新・再・施術項目・販売商品名・支払先・支払明細・勘定科目' + (keiri ? '・会計王コード' : '') + '）から下をまとめて選んでコピーし、ここに貼り付けてください。貼った列の一覧だけを入れ替えます。</p>' +
         '<textarea id="paste-master" rows="5" placeholder="ここに貼り付け"></textarea>' +
         '<button class="primary" data-act="paste-master">取り込む</button></section>';
   }

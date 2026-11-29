@@ -11,3 +11,5 @@ window.FIREBASE_CONFIG = {
 };
 /* お店ごとの置き場所の名前（店名が外から分からない名前にしている） */
 window.SHOP_ID = 'nikkei1';
+/* お店用のログイン（このログインでは会計王の出力と科目コードを隠す） */
+window.SHOP_LOGIN = 'nikkei1@shop.invalid';

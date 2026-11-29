@@ -205,7 +205,21 @@
   };
 
   /* ---------- 画面の切り替え ---------- */
+  /* 経理の担当（お店用ログイン以外でログインした人）だけに、会計王の出力と科目コードを見せる。
+     ログインしていないとき・お店用ログインのときは隠す（お店には見せない）。 */
+  App.isKeiri = function () {
+    var u = App.cloud && App.cloud.user;
+    return !!(u && u.email && u.email.toLowerCase() !== String(window.SHOP_LOGIN || '').toLowerCase());
+  };
+  App.applyRole = function () {
+    var k = App.isKeiri();
+    document.querySelectorAll('[data-keiri]').forEach(function (el) { el.hidden = !k; });
+    if (!k && App.view === 'kaikeio') App.view = 'day';
+    if (!k && App.settingsTab === 'kaikeio') App.settingsTab = 'store';
+    document.querySelectorAll('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.view === App.view); });
+  };
   App.go = function (view) {
+    if (view === 'kaikeio' && !App.isKeiri()) view = 'day';
     App.view = view;
     document.querySelectorAll('#nav button').forEach(function (b) {
       b.classList.toggle('on', b.dataset.view === view);
