@@ -78,7 +78,7 @@
       else if (t.cash > 0) { entries.push({ date: rec.id, amount: t.cash, debit: cash, credit: sales, summary: k.cashSummary || '現金売上', sub: store }); sum.cash += t.cash; }
       if (t.card < 0) problems.push(label + '：カード売上がマイナスです（出力しません）');
       else if (t.card > 0) {
-        if (!App.int(k.arCode)) problems.push(label + '：カード売上 ' + yen(t.card) + ' は、売掛金の科目コードが未設定のため出力しません（設定 → 会計王）');
+        if (!App.int(k.arCode)) problems.push(label + '：カード売上 ' + yen(t.card) + ' は、売掛金の科目コードが未設定のため出力しません（設定 → 科目コード）');
         else { entries.push({ date: rec.id, amount: t.card, debit: ar, credit: sales, summary: k.cardSummary || 'カード売上', sub: store }); sum.card += t.card; }
       }
       rec.pays.forEach(function (p) {
@@ -124,7 +124,7 @@
           '<button class="' + (k.format === 'xlsx' ? 'on' : '') + '" data-act="ex-fmt" data-v="xlsx">Excel（.xlsx）</button></div>' +
         '</div>' +
         '<button class="primary big" data-act="ex-go"' + (p.entries.length ? '' : ' disabled') + '>会計王の取込ファイルを出力（' + p.entries.length + '伝票）</button>' +
-        '<p class="note">形式は会計王の仕訳データ受入（SFD SIWAKE）です。科目コードは「設定 → 会計王」「設定 → 一覧」で変えられます。</p>' +
+        '<p class="note">形式は会計王の仕訳データ受入（SFD SIWAKE）です。科目コードは「設定 → 科目コード」「設定 → 一覧」で変えられます。</p>' +
       '</section></div>';
   };
   App.changes['ex-f'] = function (el) {

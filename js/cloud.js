@@ -102,7 +102,7 @@
     return '<section class="card"><h3>タブレットとパソコンの連携</h3>' +
       '<div class="kv"><span>ログイン中</span><b>' + h(C.user.email) + '</b></div>' +
       '<div class="kv"><span>状態</span><b class="' + (S.state === 'error' ? 'bad-text' : '') + '">' + state + '</b></div>' +
-      '<p class="note">合わせるのは、日計表と、お店・一覧・会計王の設定です。</p>' +
+      '<p class="note">合わせるのは、日計表と、お店・一覧・科目コードの設定です。</p>' +
       '<button data-act="cloud-logout">ログアウト</button></section>';
   };
 

@@ -14,7 +14,7 @@
   function knownCode(acct) { return KNOWN[String(acct || '').normalize('NFKC').replace(/\s+/g, '')] || 0; }
 
   function tabs() {
-    return '<div class="seg tabs">' + [['store', 'お店'], ['lists', '一覧'], ['kaikeio', '会計王'], ['cloud', '連携'], ['backup', 'バックアップ']].map(function (x) {
+    return '<div class="seg tabs">' + [['store', 'お店'], ['lists', '一覧'], ['kaikeio', '科目コード'], ['cloud', '連携'], ['backup', 'バックアップ']].map(function (x) {
       return '<button class="' + (tab === x[0] ? 'on' : '') + '" data-act="st-tab" data-t="' + x[0] + '">' + x[1] + '</button>';
     }).join('') + '</div>';
   }
