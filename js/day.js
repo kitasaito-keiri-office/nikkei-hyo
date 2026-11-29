@@ -143,8 +143,25 @@
     while (parts.length) obj = obj[parts.shift()];
     return obj;
   }
+  /* 担当者と支払の欄がすべて空か（担当者の名前は数えない） */
+  function isBlank(d) {
+    function walk(v) {
+      if (v === null || v === undefined || v === '' || v === 0) return true;
+      if (Array.isArray(v)) return v.every(walk);
+      if (typeof v === 'object') return Object.keys(v).every(function (k) { return walk(v[k]); });
+      return String(v).trim() === '';
+    }
+    return walk(d.staff) && walk(d.pays);
+  }
   function save() {
     dirty = false;
+    var st0 = document.querySelector('.daybar .state');
+    // 全部消して空になった日は、記録ごと消す（月の一覧に空の日が残らないように）
+    if (isBlank(cur)) {
+      if (App.hasDay(cur.id)) App.removeRecord('days', cur.id);
+      if (st0) st0.textContent = '未入力';
+      return;
+    }
     if (!App.hasDay(cur.id)) cur.staffNames = App.s.masters.staff.slice(0, App.STAFF);
     App.putRecord('days', cur);
     var st = document.querySelector('.daybar .state');
