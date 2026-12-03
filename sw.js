@@ -1,6 +1,6 @@
 /* 電波が切れても開けるように、アプリの部品をタブレットの中に置いておく。
    部品を直したら VERSION の数字を上げる（古い控えが入れ替わる）。 */
-var VERSION = 'nikkei-hyo-v5';
+var VERSION = 'nikkei-hyo-v6';
 var FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/db.js', 'js/kaikeio.js', 'js/app.js', 'js/day.js', 'js/month.js', 'js/settings.js',
