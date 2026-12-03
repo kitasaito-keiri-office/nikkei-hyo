@@ -89,9 +89,10 @@
         var d = App.findDetail(p.detail);
         if (!d || !App.int(d.code)) { problems.push(label + '：' + who + ' は勘定科目が決まりません'); sum.skipped += 1; return; }
         var free = d.tax === 'none';
+        // 軽減は会計王の受入の表記「8%軽」で書く（「8%」と書くと旧税率の8%で登録される）
         entries.push({
           date: rec.id, amount: amt,
-          debit: { code: d.code, name: d.acct, taxCode: free ? k.freeTaxCode : k.buyTaxCode, taxRate: free ? '0%' : d.tax === 'reduced' ? '8%' : '10%' },
+          debit: { code: d.code, name: d.acct, taxCode: free ? k.freeTaxCode : k.buyTaxCode, taxRate: free ? '0%' : d.tax === 'reduced' ? '8%軽' : '10%' },
           credit: cash, summary: p.to, sub: p.detail
         });
         sum.out += amt;
